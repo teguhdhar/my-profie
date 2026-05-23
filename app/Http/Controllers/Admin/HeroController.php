@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Hero;
+use Illuminate\Http\Request;
+
+class HeroController extends Controller
+{
+    public function index()
+    {
+        $heroes = Hero::all();
+        return view('admin.heroes.index', compact('heroes'));
+    }
+
+    public function create()
+    {
+        return view('admin.heroes.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required',
+        ]);
+
+        Hero::create($request->all());
+        return redirect()->route('admin.heroes.index')->with('success', 'Hero berhasil ditambahkan!');
+    }
+
+    public function edit(Hero $hero)
+    {
+        return view('admin.heroes.edit', compact('hero'));
+    }
+
+    public function update(Request $request, Hero $hero)
+    {
+        $request->validate([
+            'title' => 'required',
+        ]);
+
+        $hero->update($request->all());
+        return redirect()->route('admin.heroes.index')->with('success', 'Hero berhasil diupdate!');
+    }
+
+    public function destroy(Hero $hero)
+    {
+        $hero->delete();
+        return redirect()->route('admin.heroes.index')->with('success', 'Hero berhasil dihapus!');
+    }
+}
